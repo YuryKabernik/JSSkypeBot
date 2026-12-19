@@ -14,10 +14,13 @@ class IterationRepository {
         } catch (error) {
             this._logger.logError(error);
         }
-        return result && (result.recordset || []).map(record => {
-            const { ID, Date, Path } = record;
-            return { id: ID, date: Date, path: Path };
-        });
+        return (
+            result &&
+            (result.recordset || []).map(record => {
+                const { ID, Date, Path } = record;
+                return { id: ID, date: Date, path: Path };
+            })
+        );
     }
 
     async getById(id) {
@@ -52,13 +55,10 @@ class IterationRepository {
     async save(iteration) {
         let result = null;
         try {
-            result = await this._dbClient.request(
-                Iterations.SaveIteration,
-                {
-                    id: iteration.id,
-                    iteration: iteration.data
-                }
-            );
+            result = await this._dbClient.request(Iterations.SaveIteration, {
+                id: iteration.id,
+                iteration: iteration.data
+            });
         } catch (error) {
             this._logger.logError(error);
         }

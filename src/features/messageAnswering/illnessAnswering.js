@@ -27,10 +27,9 @@ class IllnessAnswering {
     isContainsIllnessPhrase(message = '') {
         message = message.toLowerCase();
         const sickPhraseGroups = Object.keys(keyPhrases);
-        const remoteWorkPhrases = sickPhraseGroups.reduce(
-            (result, key) => result.concat(keyPhrases[key]),
-            []
-        ).map(phrase => phrase.toLowerCase());
+        const remoteWorkPhrases = sickPhraseGroups
+            .reduce((result, key) => result.concat(keyPhrases[key]), [])
+            .map(phrase => phrase.toLowerCase());
         return remoteWorkPhrases.some(keyPhrase => message.includes(keyPhrase));
     }
 }

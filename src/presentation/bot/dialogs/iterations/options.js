@@ -39,7 +39,8 @@ module.exports.options = function (key, stepContext) {
         CHOICE_PRESENTED_OPTION_ADD_ITERATION: {
             style: ListStyle.suggestedAction,
             prompt: 'What iteration notification date would you like to setup? You can click or type the date.',
-            retryPrompt: 'That was not a valid choice, please select one of the provided options or prompt your own date.',
+            retryPrompt:
+                'That was not a valid choice, please select one of the provided options or prompt your own date.',
             choices: [
                 {
                     value: 'today',

@@ -3,7 +3,7 @@ function cronWeekExpression(stringDate) {
     const hours = date.getHours();
     const minutes = date.getMinutes() || 0;
     const day = date.getDay();
-    return `${ minutes } ${ hours } * * ${ day }`;
+    return `${minutes} ${hours} * * ${day}`;
 }
 
 module.exports.cronWeekExpression = cronWeekExpression;

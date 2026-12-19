@@ -52,13 +52,10 @@ class NotificationRepository {
     async save(notification) {
         let result = null;
         try {
-            result = await this._dbClient.request(
-                Weekly.SaveNotification,
-                {
-                    id: notification.id,
-                    notification: notification.data
-                }
-            );
+            result = await this._dbClient.request(Weekly.SaveNotification, {
+                id: notification.id,
+                notification: notification.data
+            });
         } catch (error) {
             this._logger.logError(error);
         }

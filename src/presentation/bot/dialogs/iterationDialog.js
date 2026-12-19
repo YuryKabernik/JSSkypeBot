@@ -19,11 +19,13 @@ class IterationDialog extends ComponentDialog {
         this.finishCallback = finishCallback;
 
         // Define the main dialog and its related components.
-        this.addDialog(new WaterfallDialog(MAIN_ITERATION_WATERFALL_DIALOG, [
-            this.initialStep.bind(this),
-            this.redirectIterationDialogStep.bind(this),
-            this.finalStep.bind(this)
-        ]));
+        this.addDialog(
+            new WaterfallDialog(MAIN_ITERATION_WATERFALL_DIALOG, [
+                this.initialStep.bind(this),
+                this.redirectIterationDialogStep.bind(this),
+                this.finalStep.bind(this)
+            ])
+        );
 
         this.addDialog(new ChoicePrompt(CHOICE_PRESENTED_OPTION_ITERATION_ACTIVITY));
         this.addDialog(new RemoveIterationDialog(REMOVE_ITERATION_WATERFALL_DIALOG));
@@ -71,25 +73,25 @@ class IterationDialog extends ComponentDialog {
         let nextDialogId = '';
         if (stepContext.result) {
             switch (stepContext.result.value) {
-            case 'add':
-                nextDialogId = ADD_ITERATION_WATERFALL_DIALOG;
-                break;
-            case 'edit':
-                nextDialogId = EDIT_ITERATION_WATERFALL_DIALOG;
-                break;
-            case 'remove':
-                nextDialogId = REMOVE_ITERATION_WATERFALL_DIALOG;
-                break;
-            default:
-                return await stepContext.replaceDialog(this.id);
+                case 'add':
+                    nextDialogId = ADD_ITERATION_WATERFALL_DIALOG;
+                    break;
+                case 'edit':
+                    nextDialogId = EDIT_ITERATION_WATERFALL_DIALOG;
+                    break;
+                case 'remove':
+                    nextDialogId = REMOVE_ITERATION_WATERFALL_DIALOG;
+                    break;
+                default:
+                    return await stepContext.replaceDialog(this.id);
             }
 
             return await stepContext.prompt(nextDialogId);
         }
         await stepContext.context.sendActivity(
-            'Let me know when you\'ll decide to schedule, delete or update any iteration info.'
+            "Let me know when you'll decide to schedule, delete or update any iteration info."
         );
-        if (typeof (this.finishCallback) === 'function') {
+        if (typeof this.finishCallback === 'function') {
             await this.finishCallback(stepContext.result, this.botState);
         }
         return await stepContext.endDialog();
@@ -104,15 +106,15 @@ class IterationDialog extends ComponentDialog {
 
         if (stepContext.result) {
             switch (stepContext.result.action) {
-            case 'DELETE':
-            case 'EDIT':
-            case 'ADD':
-                break;
-            default:
-                await stepContext.context.sendActivity(
-                    'Sorry, something went wrong :( Please сontact Yuri Kabernik-Berazouski to help you solve this problem.'
-                );
-                break;
+                case 'DELETE':
+                case 'EDIT':
+                case 'ADD':
+                    break;
+                default:
+                    await stepContext.context.sendActivity(
+                        'Sorry, something went wrong :( Please сontact Yuri Kabernik-Berazouski to help you solve this problem.'
+                    );
+                    break;
             }
         }
         await stepContext.context.sendActivity(
@@ -120,7 +122,7 @@ class IterationDialog extends ComponentDialog {
             Let me know when you'll decide to schedule, delete or update any iteration info.`
         );
 
-        if (typeof (this.finishCallback) === 'function') {
+        if (typeof this.finishCallback === 'function') {
             await this.finishCallback(stepContext.result, this.botState);
         }
         return await stepContext.endDialog();

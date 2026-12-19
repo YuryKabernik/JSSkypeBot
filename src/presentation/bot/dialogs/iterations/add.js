@@ -1,5 +1,12 @@
 const { options } = require('./options.js');
-const { TextPrompt, ChoicePrompt, ConfirmPrompt, ComponentDialog, DateTimePrompt, WaterfallDialog } = require('botbuilder-dialogs');
+const {
+    TextPrompt,
+    ChoicePrompt,
+    ConfirmPrompt,
+    ComponentDialog,
+    DateTimePrompt,
+    WaterfallDialog
+} = require('botbuilder-dialogs');
 
 const CHOICE_PRESENTED_OPTION = 'CHOICE_PRESENTED_OPTION_ADD_ITERATION';
 const NUMBER_PROMPT_ITERATION_PATH = 'NUMBER_PROMPT_ITERATION_PATH';
@@ -13,13 +20,15 @@ class AddIterationDialog extends ComponentDialog {
         this.finishCallback = finishCallback;
 
         // Define the main dialog and its related components.
-        this.addDialog(new WaterfallDialog(ADD_ITERATION_WATERFALL_DIALOG, [
-            this.enterPathStep.bind(this),
-            this.choiceDateStep.bind(this),
-            this.branchingChoiceStep.bind(this),
-            this.collectSelectedDateStep.bind(this),
-            this.confirmInputStep.bind(this)
-        ]));
+        this.addDialog(
+            new WaterfallDialog(ADD_ITERATION_WATERFALL_DIALOG, [
+                this.enterPathStep.bind(this),
+                this.choiceDateStep.bind(this),
+                this.branchingChoiceStep.bind(this),
+                this.collectSelectedDateStep.bind(this),
+                this.confirmInputStep.bind(this)
+            ])
+        );
 
         this.addDialog(new TextPrompt(NUMBER_PROMPT_ITERATION_PATH));
         this.addDialog(new ChoicePrompt(CHOICE_PRESENTED_OPTION));
@@ -64,20 +73,20 @@ class AddIterationDialog extends ComponentDialog {
         selectedDate.setHours(9, 0, 0);
 
         switch (stepContext.result.value) {
-        case 'today':
-            break;
-        case 'tomorrow':
-            selectedDate.setDate(selectedDate.getDate() + 1);
-            break;
-        case 'input': {
-            const stepOptions = options(INPUT_DATE_AND_TIME, stepContext);
-            return await stepContext.prompt(INPUT_DATE_AND_TIME, stepOptions);
-        }
-        default:
-            return await stepContext.replaceDialog(this.id);
+            case 'today':
+                break;
+            case 'tomorrow':
+                selectedDate.setDate(selectedDate.getDate() + 1);
+                break;
+            case 'input': {
+                const stepOptions = options(INPUT_DATE_AND_TIME, stepContext);
+                return await stepContext.prompt(INPUT_DATE_AND_TIME, stepOptions);
+            }
+            default:
+                return await stepContext.replaceDialog(this.id);
         }
 
-        if (typeof (this.finishCallback) === 'function') {
+        if (typeof this.finishCallback === 'function') {
             await this.finishCallback();
         }
         stepContext.values.iteration.date = selectedDate;
@@ -106,21 +115,21 @@ class AddIterationDialog extends ComponentDialog {
         console.log('AddIterationDialog.confirmInputStep');
 
         switch (stepContext.result) {
-        case true: {
-            const iteration = stepContext.values.iteration;
-            await stepContext.context.sendActivity(
-                `Iteration notification will be Added. Date: ${ iteration.date } Path: ${ iteration.path }.`
-            );
-            break;
-        }
-        case false:
-            return await stepContext.endDialog();
-        default:
-            await stepContext.context.sendActivity('Is that mean Yes?');
-            return await this.repromptDialog();
+            case true: {
+                const iteration = stepContext.values.iteration;
+                await stepContext.context.sendActivity(
+                    `Iteration notification will be Added. Date: ${iteration.date} Path: ${iteration.path}.`
+                );
+                break;
+            }
+            case false:
+                return await stepContext.endDialog();
+            default:
+                await stepContext.context.sendActivity('Is that mean Yes?');
+                return await this.repromptDialog();
         }
 
-        if (typeof (this.finishCallback) === 'function') {
+        if (typeof this.finishCallback === 'function') {
             await this.finishCallback();
         }
         return await stepContext.endDialog({

@@ -17,9 +17,11 @@ module.exports.start = function (server) {
     Middleware.Register(adapter);
     Routing.Register(server);
 
-    const continueConversationCallback = (conversation, asyncCallback) => adapter.continueConversation(conversation, asyncCallback);
-    const errorHandler = error => logger.logError(`[Promise CATCH -> ${ __filename }] : ${ error }`);
-    setTimeout(async () =>
-        await restoreScheduledEventsAsync(skypeBot, continueConversationCallback, errorHandler), 5000
+    const continueConversationCallback = (conversation, asyncCallback) =>
+        adapter.continueConversation(conversation, asyncCallback);
+    const errorHandler = error => logger.logError(`[Promise CATCH -> ${__filename}] : ${error}`);
+    setTimeout(
+        async () => await restoreScheduledEventsAsync(skypeBot, continueConversationCallback, errorHandler),
+        5000
     );
 };

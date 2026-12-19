@@ -6,7 +6,8 @@ const answers = {};
 
 (function concatProperties() {
     if (!answers.length) {
-        const pathsToPropertyFiles = fs.readdirSync(__dirname)
+        const pathsToPropertyFiles = fs
+            .readdirSync(__dirname)
             .filter(file => file.endsWith('.properties'))
             .map(fileName => path.join(__dirname, fileName));
         pathsToPropertyFiles.forEach(path => {

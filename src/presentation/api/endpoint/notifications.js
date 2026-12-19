@@ -17,7 +17,7 @@ class Notifications {
      * @param {Response} res Responce object.
      */
     async iterations(req, res) {
-        this.logger.logInfo(`New iterations income ${ JSON.stringify(req.body) }`);
+        this.logger.logInfo(`New iterations income ${JSON.stringify(req.body)}`);
         try {
             let iterations = [];
             if (req.body && typeof req.body === 'object') {
@@ -36,7 +36,7 @@ class Notifications {
     }
 
     async weekly(req, res) {
-        this.logger.logInfo(`New weekly events income ${ JSON.stringify(req.body) }`);
+        this.logger.logInfo(`New weekly events income ${JSON.stringify(req.body)}`);
         try {
             let weekEvents = [];
             if (req.body && typeof req.body === 'object') {
@@ -58,7 +58,7 @@ class Notifications {
 function sendResponse(res, statusCode, errMessage) {
     res.setHeader('Content-Type', 'text/html');
     res.writeHead(statusCode);
-    res.write(`<html><body><h1>${ errMessage }</h1></body></html>`);
+    res.write(`<html><body><h1>${errMessage}</h1></body></html>`);
     res.end();
 }
 
