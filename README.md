@@ -32,6 +32,8 @@ Use nonproduction credentials and data for testing.
 `npm run format` applies Prettier; `npm run format:check` checks formatting as CI does.
 The included dev container installs dependencies and the Prettier VS Code extension using the pinned Node and npm versions.
 The tests use isolated fakes and the Bot Framework test adapter; they do not require a browser, SQL Server, or real bot credentials.
+Tests are grouped by workflow under `tests/workflows/`; reusable Playwright fixtures and mocks are in `tests/fixtures/` and `tests/mocks/`.
+Run a workflow with, for example, `npx playwright test tests/workflows/dialog`.
 See the migration status for coverage gaps and existing failures.
 
 ## Deployment and further reading
