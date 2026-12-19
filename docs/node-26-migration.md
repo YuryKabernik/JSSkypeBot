@@ -9,7 +9,8 @@ Local development and CI target Node 26.13.1 and npm 11.20.0; direct dependencie
 ## Implemented and observed
 
 - On Linux, Node 26.13.1 and npm 11.20.0, the original lockfile installed, lint passed, and the server started without credentials. The server was stopped before the five-second schedule restoration because there was no isolated database.
-- Playwright tests cover notification success and controller failure, the message route with a fake adapter, private multi-turn add/edit/remove and add cancellation, phrase and membership responses, repository mapping and failures, scheduler restoration and callbacks with fakes, and real cron expression/time-zone acceptance. No browser is required.
+- Playwright tests cover notification success and controller failure, the message route with a fake adapter, private multi-turn add/edit/remove and cancellations using an isolated in-memory SQLite test repository, phrase and membership responses, repository mapping and failures, scheduler restoration and callbacks with fakes, and real cron expression/time-zone acceptance. No browser is required.
+- SQLite is used only by the test repository; it does not exercise SQL Server, production repositories, or stored procedures. Each dialog test receives a new database, which is closed after the test.
 - Patch/minor updates were applied to `dot-properties`, `dotenv`, `mssql`, `node-cron`, `uuid`, and `nodemon`; compatible transitive versions were refreshed. Major upgrades, including Restify and ESLint, were not attempted without broader characterization.
 - The unused direct development dependency on `spdy` was removed. Restify 11 still depends on it; the existing `http-deceiver` override remains for Node compatibility. HTTP/2 behavior has not been validated with this override.
 - CI runs `npm ci`, lint, and Playwright using the pinned runtime and npm. The suite does not connect to SQL or exercise a deployed bot.
