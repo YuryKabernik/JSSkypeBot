@@ -12,15 +12,15 @@ Configuration can be supplied through the process environment or a dotenv file.
 The default dotenv file is `src/local.env`; `botConfig` selects another filename relative to `src`.
 Do not commit credentials or connection strings.
 
-| Variable                                     | Purpose                                                                                                             |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `MICROSOFT_APP_ID`, `MICROSOFT_APP_PASSWORD` | Bot Framework adapter credentials; the app ID is also used as a UUID namespace for scheduled items.                 |
-| `ConnectionString`                           | SQL Server connection string; if absent, no connection pool is created and database-backed behavior is unavailable. |
-| `Timezone`                                   | Time zone passed to the cron schedulers.                                                                            |
-| `port`, `PORT`                               | HTTP port, in that order; defaults to `3978`.                                                                       |
-| `name`, `version`                            | Optional Restify server name and version.                                                                           |
-| `loggerFilePath`                             | Optional file logger path; otherwise, the console logger is used.                                                   |
-| `botConfig`                                  | Optional dotenv filename relative to `src`; defaults to `local.env`.                                                |
+| Variable | Purpose |
+| --- | --- |
+| `MICROSOFT_APP_ID`, `MICROSOFT_APP_PASSWORD` | Bot Framework adapter credentials; the app ID is also used as a UUID namespace for scheduled items. |
+| `ConnectionString` | SQL Server connection string; if absent, no connection pool is created and database-backed behavior is unavailable. |
+| `Timezone` | Time zone passed to the cron schedulers. |
+| `port`, `PORT` | HTTP port, in that order; defaults to `3978`. |
+| `name`, `version` | Optional Restify server name and version. |
+| `loggerFilePath` | Optional file logger path; otherwise, the console logger is used. |
+| `botConfig` | Optional dotenv filename relative to `src`; defaults to `local.env`. |
 
 ## Bot interactions
 
@@ -36,10 +36,10 @@ Dialog state uses Bot Framework `MemoryStorage` and is not durable across proces
 
 ## Notifications and scheduling
 
-| Endpoint                      | Current handler behavior                                          |
-| ----------------------------- | ----------------------------------------------------------------- |
+| Endpoint | Current handler behavior |
+| --- | --- |
 | `POST /api/notify/iterations` | Reads `iterations`, saves them, and invokes iteration scheduling. |
-| `POST /api/notify/weekly`     | Reads `weekEvents`, saves them, and invokes weekly scheduling.    |
+| `POST /api/notify/weekly` | Reads `weekEvents`, saves them, and invokes weekly scheduling. |
 
 The notification handlers respond with HTTP 200 on their success path and HTTP 500 when a caught error occurs.
 The handlers do not implement authentication, so deploy them behind appropriate access controls.

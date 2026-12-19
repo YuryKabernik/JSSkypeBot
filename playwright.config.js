@@ -1,7 +1,7 @@
-process.env.TZ = "UTC";
+process.env.TZ = 'UTC';
 
 module.exports = {
-  testDir: "./tests",
-  fullyParallel: false,
-  reporter: "list",
+    testDir: './tests',
+    fullyParallel: false,
+    reporter: 'list'
 };

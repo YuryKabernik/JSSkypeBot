@@ -1,54 +1,53 @@
 {
-  "name": "do-not-deny-yourself-anything",
-  "version": "1.0.0",
-  "description": "ask people do not deny yourself anything",
-  "author": "Yury Kabernik-Berazouski 2019-2020",
-  "license": "MIT",
-  "main": "index.js",
-  "engines": {
-    "node": ">=26.13.1 <27",
-    "npm": "11.20.0"
-  },
-  "packageManager": "npm@11.20.0",
-  "scripts": {
-    "start": "node ./src/index.js",
-    "watch": "nodemon ./src/index.js",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "eslint .",
-    "test": "playwright test",
-    "create-web-config": "az bot prepare-deploy --code-dir \".\\src\" --lang Javascript",
-    "deploy-ready-zip-on-azure": "az webapp deployment source config-zip --resource-group \"WLNTeamBot\" --name \"wlnteambot\" --src \"code.zip\""
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/KobernykYura/JSSkypeBot"
-  },
-  "dependencies": {
-    "botbuilder": "4.23.3",
-    "botbuilder-core": "4.23.3",
-    "botbuilder-dialogs": "4.23.3",
-    "dot-properties": "1.1.2",
-    "dotenv": "17.4.2",
-    "mssql": "12.8.9",
-    "node-cron": "4.6.0",
-    "restify": "11.1.0",
-    "uuid": "11.1.1"
-  },
-  "devDependencies": {
-    "@playwright/test": "1.66.1",
-    "eslint": "8.57.1",
-    "eslint-config-prettier": "10.2.0",
-    "eslint-config-standard": "17.1.0",
-    "eslint-plugin-import": "2.32.0",
-    "eslint-plugin-node": "11.1.0",
-    "eslint-plugin-promise": "6.6.0",
-    "nodemon": "3.1.14",
-    "prettier": "3.10.3"
-  },
-  "overrides": {
-    "spdy": {
-      "http-deceiver": "npm:noop2@2.0.0"
+    "name": "do-not-deny-yourself-anything",
+    "version": "1.0.0",
+    "description": "ask people do not deny yourself anything",
+    "author": "Yury Kabernik-Berazouski 2019-2020",
+    "license": "MIT",
+    "main": "index.js",
+    "engines": {
+        "node": ">=26.13.1 <27",
+        "npm": "11.20.0"
+    },
+    "packageManager": "npm@11.20.0",
+    "scripts": {
+        "start": "node ./src/index.js",
+        "watch": "nodemon ./src/index.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "lint": "eslint .",
+        "test": "playwright test",
+        "create-web-config": "az bot prepare-deploy --code-dir \".\\src\" --lang Javascript",
+        "deploy-ready-zip-on-azure": "az webapp deployment source config-zip --resource-group \"WLNTeamBot\" --name \"wlnteambot\" --src \"code.zip\""
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/KobernykYura/JSSkypeBot"
+    },
+    "dependencies": {
+        "botbuilder": "4.23.3",
+        "botbuilder-core": "4.23.3",
+        "botbuilder-dialogs": "4.23.3",
+        "dot-properties": "1.1.2",
+        "dotenv": "17.4.2",
+        "mssql": "12.8.9",
+        "node-cron": "4.6.0",
+        "restify": "11.1.0",
+        "uuid": "11.1.1"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.66.1",
+        "eslint": "8.57.1",
+        "eslint-config-standard": "17.1.0",
+        "eslint-plugin-import": "2.32.0",
+        "eslint-plugin-node": "11.1.0",
+        "eslint-plugin-promise": "6.6.0",
+        "nodemon": "3.1.14",
+        "prettier": "3.10.3"
+    },
+    "overrides": {
+        "spdy": {
+            "http-deceiver": "npm:noop2@2.0.0"
+        }
     }
-  }
 }
