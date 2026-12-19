@@ -1,61 +1,44 @@
 # do-not-deny-yourself-anything
 
-ask people do not deny yourself anything
+A Node.js bot built with Microsoft Bot Framework and Restify that responds to selected messages and membership changes, provides an iteration-management dialog, and schedules proactive messages.
 
-This bot has been created using [Bot Framework](https://dev.botframework.com), it shows how to create a simple bot that accepts input from the user and echoes it back.
+## Documentation
 
-## Prerequisites
+- [Application behavior and configuration](docs/application.md)
+- [Node 26 migration and Playwright test plan](docs/node-26-migration.md)
 
-- [Node.js](https://nodejs.org) version 10.14.1 or higher
+The Node 26 migration is **planned, not complete**.
+The lockfile contains dependencies requiring Node 20 or newer, while the Azure templates still specify Node 10.14.1.
+Validate the target runtime and deployment configuration as part of the migration.
 
-    ```bash
-    # determine node version
-    node --version
-    ```
+## Run locally
 
-## To run the bot
+With Node.js and npm installed, run:
 
-- Install modules
+```sh
+npm ci
+npm start
+```
 
-    ```bash
-    npm install
-    ```
+The bot listens on port `3978` by default.
+Configuration is read from the environment and optionally from `src/local.env`; see the application documentation for variables, database requirements, and endpoints.
+The SQL schema and stored procedures are not included in this repository, so database-backed behavior requires a separately provisioned database.
 
-- Start the bot
+For manual bot interaction, connect [Bot Framework Emulator](https://github.com/microsoft/botframework-emulator) to `http://localhost:3978/api/messages` using the appropriate configuration.
+Use nonproduction credentials and data for testing.
 
-    ```bash
-    npm start
-    ```
+## Development
 
-## Testing the bot using Bot Framework Emulator
+`npm run lint` runs ESLint.
+`npm test` is currently a deliberately failing placeholder; the Playwright test suite and CI described in the migration plan have not yet been implemented.
 
-[Bot Framework Emulator](https://github.com/microsoft/botframework-emulator) is a desktop application that allows bot developers to test and debug their bots on localhost or running remotely through a tunnel.
+## Deployment and further reading
 
-- Install the Bot Framework Emulator version 4.3.0 or greater from [here](https://github.com/Microsoft/BotFramework-Emulator/releases)
+The repository includes Azure deployment templates, but their Node version and hosting compatibility must be updated and verified before a Node 26 deployment.
+See the [Azure Bot Service deployment guidance](https://aka.ms/azuredeployment) for general deployment information.
 
-### Connect to the bot using Bot Framework Emulator
-
-- Launch Bot Framework Emulator
-- File -> Open Bot
-- Enter a Bot URL of `http://localhost:3978/api/messages`
-
-## Deploy the bot to Azure
-
-To learn more about deploying a bot to Azure, see [Deploy your bot to Azure](https://aka.ms/azuredeployment) for a complete list of deployment instructions.
-
-
-## Further reading
-
-- [Bot Framework Documentation](https://docs.botframework.com)
-- [Bot Basics](https://docs.microsoft.com/azure/bot-service/bot-builder-basics?view=azure-bot-service-4.0)
-- [Dialogs](https://docs.microsoft.com/en-us/azure/bot-service/bot-builder-concept-dialog?view=azure-bot-service-4.0)
-- [Gathering Input Using Prompts](https://docs.microsoft.com/en-us/azure/bot-service/bot-builder-prompts?view=azure-bot-service-4.0)
-- [Activity processing](https://docs.microsoft.com/en-us/azure/bot-service/bot-builder-concept-activity-processing?view=azure-bot-service-4.0)
-- [Azure Bot Service Introduction](https://docs.microsoft.com/azure/bot-service/bot-service-overview-introduction?view=azure-bot-service-4.0)
-- [Azure Bot Service Documentation](https://docs.microsoft.com/azure/bot-service/?view=azure-bot-service-4.0)
-- [Azure CLI](https://docs.microsoft.com/cli/azure/?view=azure-cli-latest)
-- [Azure Portal](https://portal.azure.com)
-- [Language Understanding using LUIS](https://docs.microsoft.com/en-us/azure/cognitive-services/luis/)
-- [Channels and Bot Connector Service](https://docs.microsoft.com/en-us/azure/bot-service/bot-concepts?view=azure-bot-service-4.0)
+- [Bot Framework documentation](https://learn.microsoft.com/azure/bot-service/)
+- [Bot Framework dialogs](https://learn.microsoft.com/azure/bot-service/bot-builder-concept-dialog?view=azure-bot-service-4.0)
+- [Bot Framework prompts](https://learn.microsoft.com/azure/bot-service/bot-builder-prompts?view=azure-bot-service-4.0)
 - [Restify](https://www.npmjs.com/package/restify)
 - [dotenv](https://www.npmjs.com/package/dotenv)
