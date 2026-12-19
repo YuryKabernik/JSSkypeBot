@@ -19,8 +19,8 @@ module.exports.botAdapter = function () {
     // + https://nodejs.org/api/process.html#process_warning_using_uncaughtexception_correctly
     // + https://nodejs.org/api/process.html#process_event_unhandledrejection
     adapter.onTurnError = async (context, error) => {
-        console.error(`\n [onTurnError]: ${ error }`);
-        console.error(`\n [onTurnError]: ${ error.stack }`);
+        console.error(`\n [onTurnError]: ${error}`);
+        console.error(`\n [onTurnError]: ${error.stack}`);
         await context.sendActivity('Oops. Something went wrong!'); // Send a message to the user
     };
 

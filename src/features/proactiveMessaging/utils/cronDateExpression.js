@@ -8,7 +8,7 @@ function cronDateExpression(datedObject) {
     const hours = date.getHours();
     const minutes = date.getMinutes();
     const seconds = date.getSeconds();
-    return `${ seconds } ${ minutes } ${ hours } ${ dateDay } ${ month } *`;
+    return `${seconds} ${minutes} ${hours} ${dateDay} ${month} *`;
 }
 
 module.exports.cronDateExpression = cronDateExpression;

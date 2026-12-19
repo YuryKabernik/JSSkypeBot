@@ -13,6 +13,8 @@
     "scripts": {
         "start": "node ./src/index.js",
         "watch": "nodemon ./src/index.js",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
         "lint": "eslint .",
         "test": "playwright test",
         "create-web-config": "az bot prepare-deploy --code-dir \".\\src\" --lang Javascript",
@@ -40,7 +42,8 @@
         "eslint-plugin-import": "2.32.0",
         "eslint-plugin-node": "11.1.0",
         "eslint-plugin-promise": "6.6.0",
-        "nodemon": "3.1.14"
+        "nodemon": "3.1.14",
+        "prettier": "3.10.3"
     },
     "overrides": {
         "spdy": {

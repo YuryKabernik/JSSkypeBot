@@ -12,7 +12,7 @@ class AnswersFormatter {
             let answer = this.answers[propertyKey] || '';
             const propNames = Object.getOwnPropertyNames(data);
             propNames.forEach(name => {
-                const whatToReplace = `{${ name }}`;
+                const whatToReplace = `{${name}}`;
                 const replaceValue = data[name];
                 if (answer.includes(whatToReplace)) {
                     answer = answer.replace(whatToReplace, replaceValue);
@@ -22,6 +22,6 @@ class AnswersFormatter {
         }
         return '';
     }
-};
+}
 
 module.exports.AnswersFormatter = AnswersFormatter;

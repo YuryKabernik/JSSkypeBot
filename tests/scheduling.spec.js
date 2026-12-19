@@ -33,11 +33,21 @@ test.beforeEach(() => {
         'Common.AnswersFormatter': { lookup: () => 'default', format: () => 'iteration message' },
         'DAL.ReferenceRepository': { all: async () => references },
         'DAL.IterationRepository': { all: async () => [{ id: 'i1', date: '2030-01-02T03:04:05Z', path: '1' }] },
-        'DAL.NotificationRepository': { all: async () => [{ id: 'w1', date: '2030-01-02T03:04:05Z', message: 'reminder' }] }
+        'DAL.NotificationRepository': {
+            all: async () => [{ id: 'w1', date: '2030-01-02T03:04:05Z', message: 'reminder' }]
+        }
     };
     Injection.getInstance = name => dependencies[name];
     cron.schedule = (expression, callback, options) => {
-        const job = { expression, callback, options, destroyed: false, destroy() { this.destroyed = true; } };
+        const job = {
+            expression,
+            callback,
+            options,
+            destroyed: false,
+            destroy() {
+                this.destroyed = true;
+            }
+        };
         jobs.push(job);
         return job;
     };
@@ -46,8 +56,10 @@ test.beforeEach(() => {
 test.afterEach(() => {
     Injection.getInstance = originalGet;
     cron.schedule = originalSchedule;
-    if (timezone === undefined) delete process.env.Timezone; else process.env.Timezone = timezone;
-    if (appId === undefined) delete process.env.MICROSOFT_APP_ID; else process.env.MICROSOFT_APP_ID = appId;
+    if (timezone === undefined) delete process.env.Timezone;
+    else process.env.Timezone = timezone;
+    if (appId === undefined) delete process.env.MICROSOFT_APP_ID;
+    else process.env.MICROSOFT_APP_ID = appId;
 });
 
 test('date expressions use the local clock at the year boundary', () => {
@@ -64,7 +76,8 @@ test('restoration schedules jobs and preserves current duplicate behavior', asyn
         iterationsNotification: new NewIteration()
     };
     const sent = [];
-    const deliver = (reference, callback) => callback({ sendActivity: text => sent.push([reference.conversation.id, text]) });
+    const deliver = (reference, callback) =>
+        callback({ sendActivity: text => sent.push([reference.conversation.id, text]) });
     const errors = [];
     await restoreScheduledEventsAsync(bot, deliver, error => errors.push(error));
     expect(errors).toEqual([]);

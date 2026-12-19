@@ -42,11 +42,11 @@ test.beforeEach(async () => {
         Injection.getInstance = original;
     }
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-    url = `http://127.0.0.1:${ server.address().port }`;
+    url = `http://127.0.0.1:${server.address().port}`;
 });
 
 test.afterEach(async () => {
-    await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    await new Promise((resolve, reject) => server.close(error => (error ? reject(error) : resolve())));
 });
 
 test('notification routes pass payloads to storage and schedule them', async ({ request }) => {
@@ -55,7 +55,7 @@ test('notification routes pass payloads to storage and schedule them', async ({ 
         ['weekly', 'weekEvents', 'weekly', 'scheduleWeekly']
     ]) {
         const payload = [{ date: '2030-01-02T03:04:05Z' }];
-        const response = await request.post(`${ url }/api/notify/${ route }`, { data: { [field]: payload } });
+        const response = await request.post(`${url}/api/notify/${route}`, { data: { [field]: payload } });
         expect(response.status()).toBe(200);
         expect(await response.text()).toContain('New Iterations have been sheduled!');
         expect(calls.shift()).toEqual([add, payload]);
@@ -71,8 +71,16 @@ test('notification controllers write a 500 and rethrow downstream errors', async
     const dependencies = {
         'Bot.Adapter': {},
         'Bot.SkypeBot': {
-            iterationsNotification: { addIterations: async () => { throw error; } },
-            weeklyReminder: { add: async () => { throw error; } }
+            iterationsNotification: {
+                addIterations: async () => {
+                    throw error;
+                }
+            },
+            weeklyReminder: {
+                add: async () => {
+                    throw error;
+                }
+            }
         },
         'Common.Logger': { logInfo: () => {} }
     };
@@ -86,8 +94,12 @@ test('notification controllers write a 500 and rethrow downstream errors', async
     for (const method of ['iterations', 'weekly']) {
         const response = {
             setHeader: () => {},
-            writeHead(status) { this.status = status; },
-            write(body) { this.body = body; },
+            writeHead(status) {
+                this.status = status;
+            },
+            write(body) {
+                this.body = body;
+            },
             end: () => {}
         };
         await expect(controller[method]({ body: {} }, response)).rejects.toThrow('downstream failure');
@@ -107,7 +119,7 @@ test('message route saves the conversation reference before invoking the bot', a
         conversation: { id: 'conversation' },
         text: 'hello'
     };
-    const response = await request.post(`${ url }/api/messages`, { data: activity });
+    const response = await request.post(`${url}/api/messages`, { data: activity });
     expect(response.status()).toBe(200);
     expect(await response.json()).toEqual({ accepted: true });
     expect(calls.map(call => call[0])).toEqual(['reference', 'run']);

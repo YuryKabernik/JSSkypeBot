@@ -18,9 +18,15 @@ test.beforeEach(() => {
         'DAL.InMemory': new MemoryStorage(),
         'DAL.IterationRepository': {
             all: async () => [{ id: 'iteration-1', path: '1.0', date: '2030-01-02T03:04:05Z' }],
-            remove: async id => { removed.push(id); }
+            remove: async id => {
+                removed.push(id);
+            }
         },
-        'SkypeBot.NewIteration': { addIterations: async iterations => { saved.push(...iterations); } }
+        'SkypeBot.NewIteration': {
+            addIterations: async iterations => {
+                saved.push(...iterations);
+            }
+        }
     };
     Injection.getInstance = name => dependencies[name];
     dependencies['SkypeBot.State'] = new StateManagement();
@@ -29,12 +35,17 @@ test.beforeEach(() => {
     adapter.use(promptParser);
 });
 
-test.afterEach(() => { Injection.getInstance = originalGet; });
+test.afterEach(() => {
+    Injection.getInstance = originalGet;
+});
 
 async function send(text) {
     await adapter.processActivity(text);
     const replies = adapter.activeQueue.splice(0);
-    return replies.map(reply => reply.text).filter(Boolean).join('\n');
+    return replies
+        .map(reply => reply.text)
+        .filter(Boolean)
+        .join('\n');
 }
 
 test('adding an iteration continues across turns and saves on confirmation', async () => {

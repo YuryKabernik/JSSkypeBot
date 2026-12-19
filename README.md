@@ -29,6 +29,8 @@ Use nonproduction credentials and data for testing.
 ## Development
 
 `npm run lint` runs ESLint and `npm test` runs the Playwright characterization suite.
+`npm run format` applies Prettier; `npm run format:check` checks formatting as CI does.
+The included dev container installs dependencies and the Prettier VS Code extension using the pinned Node and npm versions.
 The tests use isolated fakes and the Bot Framework test adapter; they do not require a browser, SQL Server, or real bot credentials.
 See the migration status for coverage gaps and existing failures.
 

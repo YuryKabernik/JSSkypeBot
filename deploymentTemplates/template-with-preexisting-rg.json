@@ -96,9 +96,7 @@
             "apiVersion": "2015-08-01",
             "location": "[variables('resourcesLocation')]",
             "kind": "app",
-            "dependsOn": [
-                "[resourceId('Microsoft.Web/serverfarms/', variables('servicePlanName'))]"
-            ],
+            "dependsOn": ["[resourceId('Microsoft.Web/serverfarms/', variables('servicePlanName'))]"],
             "name": "[variables('webAppName')]",
             "properties": {
                 "name": "[variables('webAppName')]",
@@ -146,9 +144,7 @@
                 "publishingCredentials": null,
                 "storageResourceId": null
             },
-            "dependsOn": [
-                "[resourceId('Microsoft.Web/sites/', variables('webAppName'))]"
-            ]
+            "dependsOn": ["[resourceId('Microsoft.Web/sites/', variables('webAppName'))]"]
         }
     ]
 }

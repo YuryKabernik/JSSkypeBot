@@ -84,17 +84,14 @@
             "type": "Microsoft.Resources/resourceGroups",
             "apiVersion": "2018-05-01",
             "location": "[parameters('groupLocation')]",
-            "properties": {
-            }
+            "properties": {}
         },
         {
             "type": "Microsoft.Resources/deployments",
             "apiVersion": "2018-05-01",
             "name": "storageDeployment",
             "resourceGroup": "[parameters('groupName')]",
-            "dependsOn": [
-                "[resourceId('Microsoft.Resources/resourceGroups/', parameters('groupName'))]"
-            ],
+            "dependsOn": ["[resourceId('Microsoft.Resources/resourceGroups/', parameters('groupName'))]"],
             "properties": {
                 "mode": "Incremental",
                 "template": {
@@ -170,9 +167,7 @@
                                 "publishingCredentials": null,
                                 "storageResourceId": null
                             },
-                            "dependsOn": [
-                                "[resourceId('Microsoft.Web/sites/', variables('webAppName'))]"
-                            ]
+                            "dependsOn": ["[resourceId('Microsoft.Web/sites/', variables('webAppName'))]"]
                         }
                     ],
                     "outputs": {}
