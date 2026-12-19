@@ -1,27 +1,41 @@
-# Node 26 migration plan
+# Node 26 migration status
 
 ## Goal
 
-Run the application on Node.js 26 with exact, reviewed dependency versions while preserving existing behavior.
-First add Playwright characterization tests, then migrate the runtime and dependencies.
-This is a plan; the tests, CI, dependency updates, and deployment changes are not yet in place.
+Run the application on Node.js 26 with exact dependency versions while preserving existing behavior.
+Local development and CI target Node 26.13.1 and npm 11.20.0; direct dependencies and the lockfile are pinned.
+**Release remains blocked** until the missing integration, hosting, staging, coverage, and risk work below is complete.
+
+## Implemented and observed
+
+- On Linux, Node 26.13.1 and npm 11.20.0, the original lockfile installed, lint passed, and the server started without credentials. The server was stopped before the five-second schedule restoration because there was no isolated database.
+- Playwright tests cover notification success and controller failure, the message route with a fake adapter, private multi-turn add/edit/remove and cancellations using an isolated in-memory SQLite test repository, phrase and membership responses, repository mapping and failures, scheduler restoration and callbacks with fakes, and real cron expression/time-zone acceptance. No browser is required.
+- SQLite is used only by the test repository; it does not exercise SQL Server, production repositories, or stored procedures. Each dialog test receives a new database, which is closed after the test.
+- Patch/minor updates were applied to `dot-properties`, `dotenv`, `mssql`, `node-cron`, `uuid`, and `nodemon`; compatible transitive versions were refreshed. Major upgrades, including Restify and ESLint, were not attempted without broader characterization.
+- The unused direct development dependency on `spdy` was removed. Restify 11 still depends on it; the existing `http-deceiver` override remains for Node compatibility. HTTP/2 behavior has not been validated with this override.
+- CI runs `npm ci`, lint, and Playwright using the pinned runtime and npm. The suite does not connect to SQL or exercise a deployed bot.
+- A production-only `npm audit` on the updated lockfile reported 12 vulnerabilities (8 high, 3 moderate, 1 low), including Restify's `find-my-way`/`send` chain and Bot Framework's `uuid`/`zod` chain. The baseline reported 25 (14 high). Re-run the audit and assess applicability before release; do not use forced upgrades blindly. Bot Framework v4 is out of support; replacement needs separate scoping.
+- Existing behavior requiring separate decisions: notification handlers write a 500 then rethrow, causing Restify to attempt a second response; failed reference/notification repository reads can throw after logging; iteration jobs deduplicate by iteration ID across conversations, while weekly jobs are not recorded for deduplication. Tests characterize rather than fix these issues.
+
+## Remaining work
+
+The checklist below describes the original plan; completed parts are summarized above. Do not treat the tests as full coverage of it.
 
 ## 1. Establish a baseline
 
 1. Record the currently deployed Node.js and npm versions, operating system, Azure hosting model, bot channel configuration, and database dependencies.
    Obtain an isolated, representative SQL Server schema and its stored procedures; they are not included in this repository.
 2. Record clean-install, lint, startup, and smoke-test results using the current lockfile on the existing runtime, if available, and on Node 26.
-   Record failures and known differences.
-   `npm test` currently fails by design, and the repository has no checked-in automated test suite.
+   Record failures and known differences on the existing production runtime when available.
 3. Inventory direct and transitive dependencies, their Node 26 compatibility, support status, and current advisories.
    Review the existing `spdy`/`http-deceiver` override and Bot Framework 4's support lifecycle.
    Treat a potential framework replacement as a separately scoped decision.
 
 ## 2. Add Playwright tests before upgrades
 
-Use the Playwright Test runner for deterministic component tests and its API request fixtures for HTTP endpoints.
+Extend the Playwright Test suite for deterministic component tests and its API request fixtures for HTTP endpoints.
 The application has no browser UI, so browser-based UI component testing is not applicable.
-Pin Playwright and add a real test command while retaining the current dependency baseline.
+Playwright is pinned and a test command is present; the following is not yet fully covered.
 
 Characterize these behaviors with explicit assertions:
 

@@ -1,0 +1,5 @@
+package-lock.json
+deploymentTemplates/
+.vscode/
+.eslintrc.js
+docs/application.md

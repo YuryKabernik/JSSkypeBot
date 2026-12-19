@@ -15,11 +15,11 @@ class WeeklyReminder {
 
     async add(notificationData) {
         if (notificationData && notificationData.length) {
-            this.logger.logInfo(`Add new weekly notifications ${ notificationData }`);
+            this.logger.logInfo(`Add new weekly notifications ${notificationData}`);
             await this.saveMultiple(notificationData);
         } else if (notificationData) {
             this.logger.logInfo(
-                `Add new weekly notification ${ notificationData.date } with message: ${ notificationData.message }`
+                `Add new weekly notification ${notificationData.date} with message: ${notificationData.message}`
             );
             await this.saveOne(notificationData);
         }
@@ -29,7 +29,7 @@ class WeeklyReminder {
         const references = await this.conversationReferences.all();
         for (let index = 0; index < references.length; index++) {
             const reference = references[index];
-            this.logger.logInfo(`Sheduling weekly event on conversationReference:[${ JSON.stringify(reference) }]`);
+            this.logger.logInfo(`Sheduling weekly event on conversationReference:[${JSON.stringify(reference)}]`);
             await this.scheduleWeeklyNotification(reference, sendEventCallback);
         }
     }
@@ -38,24 +38,32 @@ class WeeklyReminder {
         const notifications = await this.notifications.all();
         notifications.forEach(notificationData => {
             const dateExpression = cronWeekExpression(notificationData.date);
-            const scheduledNotification = cron.schedule(dateExpression, () => {
-                sendEventCallback(reference, (turnContext) =>
-                    new Promise((resolve) => {
-                        const message = this.answersFormatter.lookup('fillYourMyTimeJournal');
-                        turnContext.sendActivity(notificationData.message.trim() ? notificationData.message : message);
-                        resolve(message);
-                    }).catch((error) => {
-                        this.logger.logError(`Weekly Notification executions failed! Message: ${ error.message } Stack: ${ error.stack }`);
-                    })
-                );
-            }, { timezone: process.env.Timezone });
+            const scheduledNotification = cron.schedule(
+                dateExpression,
+                () => {
+                    sendEventCallback(reference, turnContext =>
+                        new Promise(resolve => {
+                            const message = this.answersFormatter.lookup('fillYourMyTimeJournal');
+                            turnContext.sendActivity(
+                                notificationData.message.trim() ? notificationData.message : message
+                            );
+                            resolve(message);
+                        }).catch(error => {
+                            this.logger.logError(
+                                `Weekly Notification executions failed! Message: ${error.message} Stack: ${error.stack}`
+                            );
+                        })
+                    );
+                },
+                { timezone: process.env.Timezone }
+            );
 
             const scheduledEventExists = this.scheduledWeeklyNotifications.includes(notificationData.id);
             if (scheduledEventExists) {
-                this.logger.logInfo(`Sheduled event already exists: CRON-DATE-TIME:[${ dateExpression }]`);
+                this.logger.logInfo(`Sheduled event already exists: CRON-DATE-TIME:[${dateExpression}]`);
                 scheduledNotification.destroy();
             } else {
-                this.logger.logInfo(`New event scheduled: CRON-DATE-TIME:[${ dateExpression }]`);
+                this.logger.logInfo(`New event scheduled: CRON-DATE-TIME:[${dateExpression}]`);
             }
         });
     }

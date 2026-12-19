@@ -1,7 +1,7 @@
 # Application behavior
 
 This document describes behavior visible in the current source; it does not imply that every path has been tested.
-See the [migration plan](node-26-migration.md) for the proposed characterization and integration tests.
+See the [migration status](node-26-migration.md) for characterization coverage and outstanding integration tests.
 
 ## Startup and configuration
 
@@ -43,7 +43,7 @@ Dialog state uses Bot Framework `MemoryStorage` and is not durable across proces
 
 The notification handlers respond with HTTP 200 on their success path and HTTP 500 when a caught error occurs.
 The handlers do not implement authentication, so deploy them behind appropriate access controls.
-Characterization tests should verify actual payload and failure behavior before these responses are treated as a stable API contract.
+The handlers write a 500 and rethrow on downstream failure; Restify then attempts to send a second response, which can raise `ERR_HTTP_HEADERS_SENT`. This existing failure must be resolved separately before release.
 
 On startup, the application attempts to restore holiday, birthday, weekly, and iteration jobs from configured dates and stored conversation references.
 Birthday jobs target group references.
@@ -55,6 +55,7 @@ Review time-zone boundaries, repeated scheduling, and delivery behavior during m
 SQL Server repositories store conversation references, iterations, and weekly notifications through stored procedures under `src/storage/Queries/`.
 The corresponding schema and procedure definitions are not included in this repository and must be obtained and provisioned separately.
 Some database errors are logged and returned as `null`, so a running server alone does not demonstrate that persistence or scheduled restoration is working.
+The reference and notification repositories can also throw when a failed database request returns no result.
 
 The Azure templates under `deploymentTemplates/` currently configure `WEBSITE_NODE_DEFAULT_VERSION` as `10.14.1`.
 `src/web.config` targets IIS/iisnode.

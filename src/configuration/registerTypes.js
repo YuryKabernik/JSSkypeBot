@@ -25,9 +25,9 @@ function registerTypes() {
         injector = new Container();
 
         injector.register('Common.Logger', (...args) => {
-            return (process.env.loggerFilePath) ?
-                new FileLogger(process.env.loggerFilePath, ...args) :
-                new Logger(...args);
+            return process.env.loggerFilePath
+                ? new FileLogger(process.env.loggerFilePath, ...args)
+                : new Logger(...args);
         });
         injector.register('Common.AnswersFormatter', (...args) => new AnswersFormatter(...args));
 
@@ -50,16 +50,14 @@ function registerTypes() {
         injector.register('Bot.Adapter', botAdapter());
     }
     return getInstance;
-};
+}
 
 function getInstance(typeName, ...args) {
     if (injector) {
         const instance = injector.getInstance(typeName);
-        return typeof instance === 'function' ?
-            instance(...args) :
-            instance;
+        return typeof instance === 'function' ? instance(...args) : instance;
     }
-};
+}
 
 module.exports.registerTypes = registerTypes;
 module.exports.getInstance = getInstance;

@@ -12,12 +12,10 @@ class FileLogger extends Logger {
             const dateTimeNow = new Date();
             const timeStamp = dateTimeNow.toLocaleTimeString();
             const dateStamp = dateTimeNow.toLocaleDateString();
-            const fullMessage = `${ prefix } --- ${ dateStamp } ${ timeStamp } --- ${ message } \n`;
+            const fullMessage = `${prefix} --- ${dateStamp} ${timeStamp} --- ${message} \n`;
             fs.appendFileSync(this.path, fullMessage);
             resolve();
-        }).finally(() =>
-            super._writeLog(prefix, message, logLevelCallback)
-        );
+        }).finally(() => super._writeLog(prefix, message, logLevelCallback));
     }
 }
 

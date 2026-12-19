@@ -54,11 +54,7 @@ class SkypeBot extends ActivityHandler {
             for (let cnt = 0; cnt < membersRemoved.length; ++cnt) {
                 const memberId = membersRemoved[cnt].id;
                 const memberName = membersRemoved[cnt].name;
-                const goodbyMessage = this.answerDecision.answerToRemovedMember(
-                    memberId,
-                    memberName,
-                    this.id
-                );
+                const goodbyMessage = this.answerDecision.answerToRemovedMember(memberId, memberName, this.id);
                 if (goodbyMessage) {
                     await context.sendActivity(goodbyMessage);
                 }
@@ -71,10 +67,7 @@ class SkypeBot extends ActivityHandler {
         this.onMembersAdded(async (context, next) => {
             const membersAdded = context.activity.membersAdded;
             for (let cnt = 0; cnt < membersAdded.length; ++cnt) {
-                const welcomMessage = this.answerDecision.answerToNewMember(
-                    membersAdded[cnt].id,
-                    this.id
-                );
+                const welcomMessage = this.answerDecision.answerToNewMember(membersAdded[cnt].id, this.id);
                 if (welcomMessage) {
                     await context.sendActivity(welcomMessage);
                 }
@@ -93,8 +86,7 @@ class SkypeBot extends ActivityHandler {
     async answerOnRemoteWorkMessage(context) {
         if (context.activity.text) {
             const memberName = context.activity.from.name;
-            const botMessage = this.answerDecision
-                .answerOnMembersRemoteWork(context.activity.text, memberName);
+            const botMessage = this.answerDecision.answerOnMembersRemoteWork(context.activity.text, memberName);
             if (botMessage) {
                 await context.sendActivity(botMessage);
             }
@@ -104,8 +96,7 @@ class SkypeBot extends ActivityHandler {
     async answerOnSickLeaveMessage(context) {
         if (context.activity.text) {
             const memberName = context.activity.from.name;
-            const botMessage = this.illnessAnswering
-                .getAnswerMessage(context.activity.text, memberName);
+            const botMessage = this.illnessAnswering.getAnswerMessage(context.activity.text, memberName);
             if (botMessage) {
                 await context.sendActivity(botMessage);
             }

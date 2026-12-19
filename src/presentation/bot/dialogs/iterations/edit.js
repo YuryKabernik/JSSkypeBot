@@ -1,4 +1,11 @@
-const { ChoicePrompt, ConfirmPrompt, ComponentDialog, DateTimePrompt, NumberPrompt, WaterfallDialog } = require('botbuilder-dialogs');
+const {
+    ChoicePrompt,
+    ConfirmPrompt,
+    ComponentDialog,
+    DateTimePrompt,
+    NumberPrompt,
+    WaterfallDialog
+} = require('botbuilder-dialogs');
 const Injection = require('../../../../configuration/registerTypes.js');
 const { options } = require('./options.js');
 const { editIterationCallback } = require('./utils/editIterationCallback.js');
@@ -16,13 +23,15 @@ class EditIterationDialog extends ComponentDialog {
         this.finishCallback = finishCallback;
 
         // Define the main dialog and its related components.
-        this.addDialog(new WaterfallDialog(EDIT_ITERATION_WATERFALL_DIALOG, [
-            this.choiceIterationFromListStep.bind(this),
-            this.choicePropertyStep.bind(this),
-            this.editPropertyStep.bind(this),
-            this.confirmChangeStep.bind(this),
-            this.finishStep.bind(this)
-        ]));
+        this.addDialog(
+            new WaterfallDialog(EDIT_ITERATION_WATERFALL_DIALOG, [
+                this.choiceIterationFromListStep.bind(this),
+                this.choicePropertyStep.bind(this),
+                this.editPropertyStep.bind(this),
+                this.confirmChangeStep.bind(this),
+                this.finishStep.bind(this)
+            ])
+        );
 
         this.addDialog(new ChoicePrompt(CHOICE_PRESENTED_OPTION_WHAT_ITERATION_TO_EDIT));
         this.addDialog(new ChoicePrompt(CHOICE_PRESENTED_OPTION_WHAT_PROPERTY_TO_EDIT));
@@ -49,11 +58,11 @@ class EditIterationDialog extends ComponentDialog {
             const stepOptions = options(CHOICE_PRESENTED_OPTION_WHAT_ITERATION_TO_EDIT, stepContext);
 
             stepContext.values.avaliableIterations = allIteration;
-            stepOptions.choices = allIteration.map((iteration) => {
+            stepOptions.choices = allIteration.map(iteration => {
                 return {
                     value: iteration.id,
                     action: {
-                        title: `Date: ${ iteration.date } Path: ${ iteration.path }`,
+                        title: `Date: ${iteration.date} Path: ${iteration.path}`,
                         value: iteration.id
                     },
                     synonyms: [iteration.id, iteration.path]
@@ -62,9 +71,7 @@ class EditIterationDialog extends ComponentDialog {
 
             return await stepContext.prompt(CHOICE_PRESENTED_OPTION_WHAT_ITERATION_TO_EDIT, stepOptions);
         }
-        await stepContext.context.sendActivity(
-            'Unfortunately, there are no registered iterations to modify.'
-        );
+        await stepContext.context.sendActivity('Unfortunately, there are no registered iterations to modify.');
         return await stepContext.endDialog();
     }
 
@@ -76,17 +83,12 @@ class EditIterationDialog extends ComponentDialog {
         console.log('EditIterationDialog.choicePropertyStep');
         const selectedIterationId = stepContext.result.value || '';
         stepContext.values.iterationId = selectedIterationId;
-        stepContext.values.iterationModified = stepContext.values.avaliableIterations
-            .find(iter => iter.id === selectedIterationId);
+        stepContext.values.iterationModified = stepContext.values.avaliableIterations.find(
+            iter => iter.id === selectedIterationId
+        );
 
-        const stepOptions = options(
-            CHOICE_PRESENTED_OPTION_WHAT_PROPERTY_TO_EDIT,
-            stepContext
-        );
-        return await stepContext.prompt(
-            CHOICE_PRESENTED_OPTION_WHAT_PROPERTY_TO_EDIT,
-            stepOptions
-        );
+        const stepOptions = options(CHOICE_PRESENTED_OPTION_WHAT_PROPERTY_TO_EDIT, stepContext);
+        return await stepContext.prompt(CHOICE_PRESENTED_OPTION_WHAT_PROPERTY_TO_EDIT, stepOptions);
     }
 
     /**
@@ -99,16 +101,16 @@ class EditIterationDialog extends ComponentDialog {
         let stepOptions = {};
 
         switch (stepContext.result.value) {
-        case 'date':
-            promptKey = INPUT_DATE_AND_TIME;
-            stepOptions = options(promptKey, stepContext);
-            break;
-        case 'path':
-            promptKey = NUMBER_PROMPT_ITERATION_PATH;
-            stepOptions = options(promptKey, stepContext);
-            break;
-        default:
-            return await stepContext.repromptDialog();
+            case 'date':
+                promptKey = INPUT_DATE_AND_TIME;
+                stepOptions = options(promptKey, stepContext);
+                break;
+            case 'path':
+                promptKey = NUMBER_PROMPT_ITERATION_PATH;
+                stepOptions = options(promptKey, stepContext);
+                break;
+            default:
+                return await stepContext.repromptDialog();
         }
 
         stepContext.options.propertyName = stepContext.result.value;
@@ -123,9 +125,7 @@ class EditIterationDialog extends ComponentDialog {
         console.log('EditIterationDialog.confirmChangeStep');
 
         if (stepContext.options.propertyName) {
-            await editIterationCallback[stepContext.options.propertyName](
-                stepContext
-            );
+            await editIterationCallback[stepContext.options.propertyName](stepContext);
         }
 
         const stepOptions = options(CONFIRM_CONTINUE_EDITING, stepContext);
@@ -140,27 +140,25 @@ class EditIterationDialog extends ComponentDialog {
         console.log('EditIterationDialog.finishStep');
 
         switch (stepContext.result) {
-        case true: {
-            const iteration = stepContext.values.iterationModified;
-            await stepContext.context.sendActivity(
-                `Iteration notification will be modified. Date: ${ iteration.date } Path: ${ iteration.path }.`
-            );
-            break;
-        }
-        case false:
-            await stepContext.context.sendActivity(
-                'Modification process stopped.'
-            );
-            if (typeof (this.finishCallback) === 'function') {
-                await this.finishCallback();
+            case true: {
+                const iteration = stepContext.values.iterationModified;
+                await stepContext.context.sendActivity(
+                    `Iteration notification will be modified. Date: ${iteration.date} Path: ${iteration.path}.`
+                );
+                break;
             }
-            return await stepContext.endDialog();
-        default:
-            await stepContext.context.sendActivity('Is that mean Yes?');
-            return await this.repromptDialog();
+            case false:
+                await stepContext.context.sendActivity('Modification process stopped.');
+                if (typeof this.finishCallback === 'function') {
+                    await this.finishCallback();
+                }
+                return await stepContext.endDialog();
+            default:
+                await stepContext.context.sendActivity('Is that mean Yes?');
+                return await this.repromptDialog();
         }
 
-        if (typeof (this.finishCallback) === 'function') {
+        if (typeof this.finishCallback === 'function') {
             await this.finishCallback();
         }
         return await stepContext.endDialog({

@@ -2,3 +2,5 @@ node_modules
 lib
 *.env
 code.zip
+test-results
+playwright-report

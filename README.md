@@ -5,15 +5,14 @@ A Node.js bot built with Microsoft Bot Framework and Restify that responds to se
 ## Documentation
 
 - [Application behavior and configuration](docs/application.md)
-- [Node 26 migration and Playwright test plan](docs/node-26-migration.md)
+- [Node 26 migration status and release checklist](docs/node-26-migration.md)
 
-The Node 26 migration is **planned, not complete**.
-The lockfile contains dependencies requiring Node 20 or newer, while the Azure templates still specify Node 10.14.1.
-Validate the target runtime and deployment configuration as part of the migration.
+Node 26 development and CI configuration is in place, but the migration is **not release-ready**.
+The Azure templates still specify Node 10.14.1; SQL integration, Azure hosting, and staging remain unverified.
 
 ## Run locally
 
-With Node.js and npm installed, run:
+Install Node.js 26.13.1 (see `.nvmrc`) and npm 11.20.0, then run:
 
 ```sh
 npm ci
@@ -29,12 +28,21 @@ Use nonproduction credentials and data for testing.
 
 ## Development
 
-`npm run lint` runs ESLint.
-`npm test` is currently a deliberately failing placeholder; the Playwright test suite and CI described in the migration plan have not yet been implemented.
+`npm run lint` runs ESLint and `npm test` runs the Playwright characterization suite.
+`npm run format` applies Prettier with the project's existing four-space, single-quote, semicolon, no-trailing-comma, and 120-column conventions; `npm run format:check` checks the same files in CI.
+Prettier normalizes template interpolations to `${value}` because it cannot preserve the legacy `${ value }` spacing.
+ESLint checks the source using the aligned formatting rules and existing StandardJS rules.
+Deployment templates and editor settings listed in `.prettierignore` remain untouched.
+The included dev container installs dependencies and the Prettier VS Code extension using the pinned Node and npm versions.
+The tests use isolated fakes, an in-memory SQLite fixture for iteration dialogs, and the Bot Framework test adapter; they do not require a browser, SQL Server, or real bot credentials.
+SQLite uses a test-only repository and does not validate the production SQL Server stored procedures.
+Tests are grouped by workflow under `tests/workflows/`; reusable Playwright fixtures and mocks are in `tests/fixtures/` and `tests/mocks/`.
+Run a workflow with, for example, `npx playwright test tests/workflows/dialog`.
+See the migration status for coverage gaps and existing failures.
 
 ## Deployment and further reading
 
-The repository includes Azure deployment templates, but their Node version and hosting compatibility must be updated and verified before a Node 26 deployment.
+The legacy Azure deployment templates and IIS/iisnode hosting have not been validated for Node 26 and must not be used for a Node 26 release as-is.
 See the [Azure Bot Service deployment guidance](https://aka.ms/azuredeployment) for general deployment information.
 
 - [Bot Framework documentation](https://learn.microsoft.com/azure/bot-service/)
